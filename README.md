@@ -1,0 +1,57 @@
+# TrackFormer for UAV Swarm Tracking (Fine-tuning + Encoder Adapter)
+
+드론 객체 추적 모델 
+
+
+## 결과
+| 방법 | 학습 대상 | AP | AP50 | AP75 |
+
+BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
+
+|---|---|---|---|---|
+| Full fine-tuning |  0.422 | 0.880 | 0.311 |
+| adapter(PEFT) | 0.390 | 0.807 | 0.277 |
+
+- 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
+- adapter 추가 파라미터 0.22M
+- adapter 모델은 epoch 20까지도 성능이 오르고 있었습니다.
+
+## 1. 데이터
+사전학습 모델 다운로드, [원본 TrackFormer README](https://github.com/timmeinhardt/trackformer)  \\
+
+[UAVSwarm-dataset](https://github.com/UAVSwarm/UAVSwarm-dataset)에서 데이터 다운
+  python src/generate_coco_from_uavswarm.py
+
+- 30fps 원본에서 2프레임마다 1장을 학습 및 평가 데이터로 이용.
+- train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개)
+
+## 2. Full fine-tuning
+    python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train.py with \
+      mot17 deformable multi_frame tracking \
+      resume=models/mot17_crowdhuman_deformable_multi_frame/checkpoint_epoch_40.pth \
+      output_dir=models/uavswarm_deformable \
+      mot_path_train=UAVSwarm-dataset mot_path_val=UAVSwarm-dataset \
+      train_split=uavswarm_train val_split=uavswarm_val \
+      tracking_eval=False epochs=20 batch_size=2
+
+## 3. Encoder adapter 학습
+    python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train_adapter.py with \
+      mot17 deformable multi_frame tracking \
+      resume=models/mot17_crowdhuman_deformable_multi_frame/checkpoint_epoch_40.pth \
+      output_dir=models/uavswarm_deformable_adapter \
+      mot_path_train=UAVSwarm-dataset mot_path_val=UAVSwarm-dataset \
+      train_split=uavswarm_train val_split=uavswarm_val \
+      tracking_eval=False epochs=20 batch_size=2 lr=1e-3
+
+## 4. 추적 (inference)
+
+`src/track.py
+## 결과 시각화
+`
+
+설치
+
+## Acknowledgements
+
+- [TrackFormer](https://github.com/timmeinhardt/trackformer) (Meinhardt et al., CVPR 2022): 모델과 학습 코드
+- [UAVSwarm Dataset](https://github.com/UAVSwarm/UAVSwarm-dataset) (Wang et al., Remote Sensing 2022): 데이터
