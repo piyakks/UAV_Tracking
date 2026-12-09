@@ -23,7 +23,7 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
   python src/generate_coco_from_uavswarm.py
 
 - 30fps 원본에서 2프레임마다 1장을 학습 및 평가 데이터로 이용.
-- train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test
+- train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test: 5,754장 (객체 37,947개)
 
 ## 2. Full fine-tuning
     python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train.py with \
