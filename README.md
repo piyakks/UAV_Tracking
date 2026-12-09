@@ -7,6 +7,7 @@
 
 
 BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
+
 |       방법        |  AP  |  AP50  |  AP75  |
 
 | Full fine-tuning | 0.422 | 0.880 | 0.311 |
