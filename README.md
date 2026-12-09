@@ -40,14 +40,24 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
       resume=models/mot17_crowdhuman_deformable_multi_frame/checkpoint_epoch_40.pth \
       output_dir=models/uavswarm_deformable_adapter \
       mot_path_train=UAVSwarm-dataset mot_path_val=UAVSwarm-dataset \
-      train_split=uavswarm_train val_split=uavswarm_val \
+      train_split=uavswarm_train val_split=uavsw
+
+
+
+arm_val \
       tracking_eval=False epochs=20 batch_size=2 lr=1e-3
 
 ## 4. 추적 (inference)
 
 `src/track.py
 ## 결과 시각화
-`
+https://github.com/user-attachments/assets/6e2e760f-1100-418d-bbf7-ad21ea6ac341
+
+
+https://github.com/user-attachments/assets/7afe5a2c-5a72-4165-a766-539b09fe620e
+
+
+https://github.com/user-attachments/assets/83b7a892-edba-440f-9188-447e508636c5
 
 설치
 
