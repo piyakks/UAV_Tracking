@@ -8,8 +8,10 @@
 
 BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 
-|---|---|---|---|---|
-| Full fine-tuning |  0.422 | 0.880 | 0.311 | \\
+|---|---|---|---|---| 
+
+| Full fine-tuning |  0.422 | 0.880 | 0.311 |
+
 | adapter(PEFT) | 0.390 | 0.807 | 0.277 |
 
 - 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
