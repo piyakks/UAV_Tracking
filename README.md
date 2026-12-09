@@ -40,11 +40,8 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
       output_dir=models/uavswarm_deformable_adapter \
       mot_path_train=UAVSwarm-dataset mot_path_val=UAVSwarm-dataset \
       train_split=uavswarm_train val_split=uavsw
-
-
-
-arm_val \
       tracking_eval=False epochs=20 batch_size=2 lr=1e-3
+      
 
 ## 4. 추적 (inference)
 
