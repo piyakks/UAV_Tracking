@@ -1,4 +1,4 @@
-# TrackFormer for UAV Swarm Tracking (Fine-tuning + Encoder Adapter)
+# TrackFormer for UAV Swarm Tracking (Fine-tuning AND Adapter)
 
 드론 객체 추적 모델 
 
