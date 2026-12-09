@@ -4,15 +4,14 @@
 
 
 ## 결과
-| 방법 | 학습 대상 | AP | AP50 | AP75 |
+
 
 BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
+|       방법        |  AP  |  AP50  |  AP75  |
 
-|---|---|---|---|---| 
+| Full fine-tuning | 0.422 | 0.880 | 0.311 |
 
-| Full fine-tuning |  0.422 | 0.880 | 0.311 |
-
-| adapter(PEFT) | 0.390 | 0.807 | 0.277 |
+|  adapter(PEFT)   | 0.390 | 0.807 | 0.277 |
 
 - 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
 - adapter 추가 파라미터 0.22M
