@@ -8,10 +8,10 @@
 
 BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 
-| 방법 | AP | AP50 | AP75 |
-|:---|---:|---:|---:|
-| Full fine-tuning | 0.422 | 0.880 | 0.311 |
-| Adapter (PEFT) | 0.390 | 0.807 | 0.277 |
+| Method | MOTA ↑ | IDF1 ↑ | MT ↑ | ML ↓ | FP ↓ | FN ↓ | ID Sw. ↓ |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| Fine-tuning | **72.7** | **81.6** | **231** | **28** | **5,017** | **5,279** | **81** |
+| Adapter (PEFT) | 63.8 | 76.1 | 214 | 31 | 7,485 | 6,160 | 95 |
 
 - 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
 - adapter 추가 파라미터 0.22M
@@ -23,7 +23,7 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
   python src/generate_coco_from_uavswarm.py
 
 - 30fps 원본에서 2프레임마다 1장을 학습 및 평가 데이터로 이용.
-- train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개)
+- train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test
 
 ## 2. Full fine-tuning
     python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train.py with \
