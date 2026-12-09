@@ -14,7 +14,6 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 
 - 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
 - adapter 추가 파라미터 0.22M
-- adapter 모델은 epoch 20까지도 성능이 오르고 있었습니다.
 
 ## 1. 데이터
 사전학습 모델 다운로드, [원본 TrackFormer README](https://github.com/timmeinhardt/trackformer)  \\
@@ -50,16 +49,16 @@ arm_val \
 ## 4. 추적 (inference)
 
 `src/track.py
-## 결과 시각화
-https://github.com/user-attachments/assets/6e2e760f-1100-418d-bbf7-ad21ea6ac341
 
+## 결과 시각화
+좌:Full fine-tuning
+우: adapter(PEFT)
+
+https://github.com/user-attachments/assets/6e2e760f-1100-418d-bbf7-ad21ea6ac341
 
 https://github.com/user-attachments/assets/7afe5a2c-5a72-4165-a766-539b09fe620e
 
-
 https://github.com/user-attachments/assets/83b7a892-edba-440f-9188-447e508636c5
-
-설치
 
 ## Acknowledgements
 
