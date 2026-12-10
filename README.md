@@ -2,22 +2,6 @@
 
 드론 객체 추적 모델 
 
-
-## 결과
-
-- train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test: 5,754장 (36개 비디오, 객체 37,947개)
-  
-BaseLine:TrackFormer
-
-| Method | Trainable Params | MOTA ↑ | IDF1 ↑ | MT ↑ | ML ↓ | FP ↓ | FN ↓ | ID Sw. ↓ |
-|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Fine-tuning | 45.12M | **72.7** | **81.6** | **231** | **28** | **5,017** | **5,279** | **81** |
-| Adapter (PEFT) | **10.15M** | 63.8 | 76.1 | 214 | 31 | 7,485 | 6,160 | 95 |
-| Decoder only | 9.93M | 22.5 | 54.8 | 129 | 114 | 12,971 | 16,379 | 67 |
-
-- 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
-- adapter 추가 파라미터 0.22M
-
 ## 1. 데이터
 사전학습 모델(mot17_crowdhuman_deformable_multi_frame.pth), [TrackFormer](https://github.com/timmeinhardt/trackformer)
 
@@ -26,8 +10,6 @@ BaseLine:TrackFormer
 ```bash 
 python src/generate_coco_from_uavswarm.py
 ```
-
-
 
 ## 2. Full fine-tuning
     python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train.py with \
@@ -56,6 +38,20 @@ python src/track.py with \
     data_root_dir=. \
     output_dir= \
 ```
+## 정량 평가
+- train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test: 5,754장 (36개 비디오, 객체 37,947개)
+  
+BaseLine:TrackFormer
+
+| Method | Trainable Params | MOTA ↑ | IDF1 ↑ | MT ↑ | ML ↓ | FP ↓ | FN ↓ | ID Sw. ↓ |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fine-tuning | 45.12M | **72.7** | **81.6** | **231** | **28** | **5,017** | **5,279** | **81** |
+| Adapter (PEFT) | **10.15M** | 63.8 | 76.1 | 214 | 31 | 7,485 | 6,160 | 95 |
+| Decoder only | 9.93M | 22.5 | 54.8 | 129 | 114 | 12,971 | 16,379 | 67 |
+
+- 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
+- adapter 추가 파라미터 0.22M
+
 ## 결과 시각화
 좌:Full fine-tuning
 우: adapter(PEFT)
