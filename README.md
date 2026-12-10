@@ -8,14 +8,15 @@
 - train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test: 5,754장 (36개 비디오, 객체 37,947개)
 BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 
-| Method | MOTA ↑ | IDF1 ↑ | MT ↑ | ML ↓ | FP ↓ | FN ↓ | ID Sw. ↓ |
-|:---|---:|---:|---:|---:|---:|---:|---:|
-| Fine-tuning | **72.7** | **81.6** | **231** | **28** | **5,017** | **5,279** | **81** |
-| Adapter (PEFT) | 63.8 | 76.1 | 214 | 31 | 7,485 | 6,160 | 95 |
-| Decoder only | 22.5 | 54.8 | 129 | 114 | 12,971 | 16,379 | 67 |
+| Method | Trainable Params | MOTA ↑ | IDF1 ↑ | MT ↑ | ML ↓ | FP ↓ | FN ↓ | ID Sw. ↓ |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fine-tuning | 45.12M | **72.7** | **81.6** | **231** | **28** | **5,017** | **5,279** | **81** |
+| Adapter (PEFT) | **10.15M** | 63.8 | 76.1 | 214 | 31 | 7,485 | 6,160 | 95 |
+| Decoder only | 9.93M | 22.5 | 54.8 | 129 | 114 | 12,971 | 16,379 | 67 |
 
 - 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
 - adapter 추가 파라미터 0.22M
+- 
 
 ## 1. 데이터
 사전학습 모델 다운로드, [원본 TrackFormer](https://github.com/timmeinhardt/trackformer)  \\
@@ -35,7 +36,7 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
       train_split=uavswarm_train val_split=uavswarm_val \
       tracking_eval=False epochs=20 batch_size=2
 
-## 3. Encoder adapter 학습
+## 3.  Adapter(PEFT)
     python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train_adapter.py with \
       mot17 deformable multi_frame tracking \
       resume=models/mot17_crowdhuman_deformable_multi_frame/checkpoint_epoch_40.pth \
@@ -45,9 +46,9 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
       tracking_eval=False epochs=20 batch_size=2 lr=1e-3
       
 
-## 4. 추적 (inference)
+## 4. inference
 
-`src/track.py
+src/track.py
 
 ## 결과 시각화
 좌:Full fine-tuning
@@ -58,6 +59,8 @@ https://github.com/user-attachments/assets/6e2e760f-1100-418d-bbf7-ad21ea6ac341
 https://github.com/user-attachments/assets/7afe5a2c-5a72-4165-a766-539b09fe620e
 
 https://github.com/user-attachments/assets/83b7a892-edba-440f-9188-447e508636c5
+## 5.결론
+비록 Full Fine_tuning 성능이 가장 좋지만 
 
 ## Acknowledgements
 
