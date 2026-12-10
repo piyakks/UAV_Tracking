@@ -16,7 +16,6 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 
 - 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
 - adapter 추가 파라미터 0.22M
-- 
 
 ## 1. 데이터
 사전학습 모델 다운로드, [원본 TrackFormer](https://github.com/timmeinhardt/trackformer)  \\
