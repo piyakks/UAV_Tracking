@@ -12,6 +12,7 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 |:---|---:|---:|---:|---:|---:|---:|---:|
 | Fine-tuning | **72.7** | **81.6** | **231** | **28** | **5,017** | **5,279** | **81** |
 | Adapter (PEFT) | 63.8 | 76.1 | 214 | 31 | 7,485 | 6,160 | 95 |
+| Decoder only | 22.5 | 54.8 | 129 | 114 | 12,971 | 16,379 | 67 |
 
 - 공통 설정: 20 epoch, batch size 2, RTX 3090 2장.
 - adapter 추가 파라미터 0.22M
