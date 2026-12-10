@@ -1,22 +1,3 @@
-"""
-Convert UAVSwarm-dataset (MOT-format gt.txt) into TrackFormer MOT-style COCO json.
-
-The json files shipped in UAVSwarm-dataset/annotations cannot be used directly:
-they lack seq_length / first_frame_image_id, use 1-based frame_id, and TrackFormer
-looks for images in <mot_path>/<split>, which does not exist for their split names.
-
-Images are not copied. Each split folder holds links to only its own sequences
-in UAVSwarm-dataset/train; file_name is relative to it (e.g. UAVSwarm-01/img1/000001.jpg).
-
-Output:
-    UAVSwarm-dataset/annotations/uavswarm_train.json
-    UAVSwarm-dataset/annotations/uavswarm_val.json
-    UAVSwarm-dataset/uavswarm_train/<seq> -> train/<seq>   (30 seqs)
-    UAVSwarm-dataset/uavswarm_val/<seq>   -> train/<seq>   (6 seqs)
-
-Usage:
-    python src/generate_coco_from_uavswarm.py
-"""
 import argparse
 import configparser
 import json
@@ -26,12 +7,10 @@ from collections import defaultdict
 
 DATA_ROOT = 'UAVSwarm-dataset'
 
-# Whole sequences held out for validation, chosen to cover different resolutions:
-# 446x270, 812x428, 863x407, 1279x606, 1919x870, 625x292.
+
 VAL_SEQS = ['UAVSwarm-07', 'UAVSwarm-17', 'UAVSwarm-29',
             'UAVSwarm-37', 'UAVSwarm-43', 'UAVSwarm-55']
 
-# 30 fps source; keep every FRAME_STEP-th frame.
 FRAME_STEP = 2
 
 
