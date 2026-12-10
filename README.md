@@ -6,6 +6,7 @@
 ## 결과
 
 - train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test: 5,754장 (36개 비디오, 객체 37,947개)
+  
 BaseLine:TrackFormer
 
 | Method | Trainable Params | MOTA ↑ | IDF1 ↑ | MT ↑ | ML ↓ | FP ↓ | FN ↓ | ID Sw. ↓ |
