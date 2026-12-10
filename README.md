@@ -49,13 +49,13 @@ python src/generate_coco_from_uavswarm.py
       
 
 ## 4. inference
-
+```bash
 python src/track.py with \
     obj_detect_checkpoint_file= \
     dataset_name= \
     data_root_dir=. \
     output_dir= \
-
+```
 ## 결과 시각화
 좌:Full fine-tuning
 우: adapter(PEFT)
