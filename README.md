@@ -6,7 +6,7 @@
 ## 결과
 
 - train: 2,808장 (객체 21,178개), val: 622장 (객체 3,700개), test: 5,754장 (36개 비디오, 객체 37,947개)
-BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
+BaseLine:TrackFormer
 
 | Method | Trainable Params | MOTA ↑ | IDF1 ↑ | MT ↑ | ML ↓ | FP ↓ | FN ↓ | ID Sw. ↓ |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 - adapter 추가 파라미터 0.22M
 
 ## 1. 데이터
-사전학습 모델 다운로드, [원본 TrackFormer](https://github.com/timmeinhardt/trackformer)  \\
+사전학습 모델(mot17_crowdhuman_deformable_multi_frame.pth), [TrackFormer](https://github.com/timmeinhardt/trackformer)
 
 데이터: [UAVSwarm-dataset](https://github.com/UAVSwarm/UAVSwarm-dataset)
 
