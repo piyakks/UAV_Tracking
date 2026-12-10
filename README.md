@@ -34,17 +34,17 @@ python src/generate_coco_from_uavswarm.py
       mot17 deformable multi_frame tracking \
       resume=models/mot17_crowdhuman_deformable_multi_frame/checkpoint_epoch_40.pth \
       output_dir=models/uavswarm_deformable \
-      mot_path_train=UAVSwarm-dataset mot_path_val=UAVSwarm-dataset \
-      train_split=uavswarm_train val_split=uavswarm_val \
+      mot_path_train=  mot_path_val= \
+      train_split= val_split= \
       tracking_eval=False epochs=20 batch_size=2
 
 ## 3.  Adapter(PEFT)
     python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train_adapter.py with \
       mot17 deformable multi_frame tracking \
       resume=models/mot17_crowdhuman_deformable_multi_frame/checkpoint_epoch_40.pth \
-      output_dir=models/uavswarm_deformable_adapter \
-      mot_path_train=UAVSwarm-dataset mot_path_val=UAVSwarm-dataset \
-      train_split=uavswarm_train val_split=uavsw
+      output_dir='' \
+      mot_path_train='' mot_path_val='' \
+      train_split='' val_split=''
       tracking_eval=False epochs=20 batch_size=2 lr=1e-3
       
 
