@@ -21,10 +21,8 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 사전학습 모델 다운로드, [원본 TrackFormer](https://github.com/timmeinhardt/trackformer)  \\
 
 [UAVSwarm-dataset](https://github.com/UAVSwarm/UAVSwarm-dataset)에서 데이터 다운
-  python src/generate_coco_from_uavswarm.py
 
-- 30fps 원본에서 2프레임마다 1장을 학습 및 평가 데이터로 이용.
-
+python src/generate_coco_from_uavswarm.py
 
 ## 2. Full fine-tuning
     python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train.py with \
@@ -59,7 +57,7 @@ https://github.com/user-attachments/assets/7afe5a2c-5a72-4165-a766-539b09fe620e
 
 https://github.com/user-attachments/assets/83b7a892-edba-440f-9188-447e508636c5
 ## 5.결론
-비록 Full Fine-tuning이 가장 높은 성능을 보여주지만, Adapter(PEFT)는 약 1/4 수준의 학습 파라미터만으로도 비교적 우수한 성능을 확보할 수 있었습니다. 반면 Decoder Only는 학습 파라미터 수가 Adapter와 유사함에도 성능 상승을 보이지 않았습니다.
+비록 Full Fine-tuning이 가장 높은 성능을 보여주지만, Adapter(PEFT)는 약 1/4 수준의 학습 파라미터만으로도 비교적 우수한 성능을 확보할 수 있었으며 정성평가 또한 큰 차이를 보이지않았습니다. 반면 Decoder Only는 학습 파라미터 수가 Adapter와 유사함에도 성능 상승을 보이지 않았습니다.
 
 결과적으로 Adapter(PEFT)는 적은 학습파라미터 만으로도 일정 수준의 추적 성능을 확보할 수 있음을 확인했습니다.
 ## Acknowledgements
