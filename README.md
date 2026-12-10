@@ -21,8 +21,11 @@ BaseLine:TrackFormer(`mot17_crowdhuman_deformable_multi_frame.pth`, epoch 40)
 사전학습 모델 다운로드, [원본 TrackFormer](https://github.com/timmeinhardt/trackformer)  \\
 
 [UAVSwarm-dataset](https://github.com/UAVSwarm/UAVSwarm-dataset)에서 데이터 다운
-```bash
+```bash 
 python src/generate_coco_from_uavswarm.py
+```
+
+
 
 ## 2. Full fine-tuning
     python -m torch.distributed.launch --nproc_per_node=2 --use_env src/train.py with \
