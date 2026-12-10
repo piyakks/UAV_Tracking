@@ -34,8 +34,8 @@ python src/generate_coco_from_uavswarm.py
       mot17 deformable multi_frame tracking \
       resume=models/mot17_crowdhuman_deformable_multi_frame/checkpoint_epoch_40.pth \
       output_dir=models/uavswarm_deformable \
-      mot_path_train=  mot_path_val= \
-      train_split= val_split= \
+      mot_path_train=''  mot_path_val='' \
+      train_split='' val_split='' \
       tracking_eval=False epochs=20 batch_size=2
 
 ## 3.  Adapter(PEFT)
