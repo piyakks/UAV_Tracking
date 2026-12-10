@@ -59,7 +59,7 @@ https://github.com/user-attachments/assets/7afe5a2c-5a72-4165-a766-539b09fe620e
 
 https://github.com/user-attachments/assets/83b7a892-edba-440f-9188-447e508636c5
 ## 5.결론
-비록 Full Fine-tuning이 가장 높은 성능을 보여주지만, Adapter(PEFT)는 약 1/4 수준의 학습 파라미터만으로도 비교적 우수한 성능을 확보할 수 있었습니다. 반면 Decoder Only는 학습 파라미터 수가 Adapter와 유사함에도 성능이 크게 저하되는 것을 확인했습니다.
+비록 Full Fine-tuning이 가장 높은 성능을 보여주지만, Adapter(PEFT)는 약 1/4 수준의 학습 파라미터만으로도 비교적 우수한 성능을 확보할 수 있었습니다. 반면 Decoder Only는 학습 파라미터 수가 Adapter와 유사함에도 성능 상승을 보이지 않았습니다.
 
 결과적으로 Adapter(PEFT)는 적은 학습파라미터 만으로도 일정 수준의 추적 성능을 확보할 수 있음을 확인했습니다.
 ## Acknowledgements
