@@ -7,7 +7,7 @@
 - **PyTorch:** 2.0.1  
 - **CUDA:** 11.7  
 - **GPU:** RTX 3090 24GB
-- 
+  
 ## 1. 데이터
 사전학습 모델(mot17_crowdhuman_deformable_multi_frame.pth), [TrackFormer](https://github.com/timmeinhardt/trackformer)
 
