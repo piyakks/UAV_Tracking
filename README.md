@@ -1,7 +1,13 @@
 # TrackFormer for UAV Swarm Tracking (Fine-tuning AND Adapter)
 
 드론 객체 추적 모델 
-
+## Environment
+- **OS:** Ubuntu 20.04  
+- **Python:** 3.10.18  
+- **PyTorch:** 2.0.1  
+- **CUDA:** 11.7  
+- **GPU:** RTX 3090 24GB
+- 
 ## 1. 데이터
 사전학습 모델(mot17_crowdhuman_deformable_multi_frame.pth), [TrackFormer](https://github.com/timmeinhardt/trackformer)
 
@@ -65,6 +71,10 @@ https://github.com/user-attachments/assets/83b7a892-edba-440f-9188-447e508636c5
 비록 Full Fine-tuning이 가장 높은 성능을 보여주지만, Adapter(PEFT)는 약 1/4 수준의 학습 파라미터만으로도 비교적 우수한 성능을 확보할 수 있었으며 정성평가 또한 큰 차이를 보이지않았습니다. 반면 Decoder Only는 학습 파라미터 수가 Adapter와 유사함에도 성능 상승을 보이지 않았습니다.
 
 결과적으로 Adapter(PEFT)는 적은 학습파라미터 만으로도 일정 수준의 추적 성능을 확보할 수 있음을 확인했습니다.
+
+
+##
+
 ## Acknowledgements
 
 - [TrackFormer](https://github.com/timmeinhardt/trackformer) (Meinhardt et al., CVPR 2022): 모델과 학습 코드
